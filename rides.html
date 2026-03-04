@@ -19,18 +19,25 @@
 
 </header>
 
+<div p id="requestList">placeholder</p>
+</div>
 
 <script>
     const urlParams = window.location.search;
     console.log(urlParams);
     const param = new URLSearchParams(urlParams);
     console.log(param.get("to"));
+    const name = param.get("name");
     const to = param.get("to");
     const from = param.get("from");
     const date = param.get("date");
     const role = param.get("role");
     const smoking = param.get("smoking");
     const returnTrip = param.get("returnTrip");
+
+    const displayElement = document.querySelector("#requestList");
+
+    displayElement.innerHTML =`<li>${name}: ${from} - ${to}</li>`;
 
 
 </script>

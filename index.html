@@ -22,6 +22,10 @@
     <form action="rides.html" method="GET">
         <div class="formgroup" id="row1">
             <div>
+                <label>Dit navn:</label>
+                <input type="text" name="name" required>
+            </div>
+            <div>
                 <label>Vælg dato:</label>
                 <input type="date" name="date" required>
             </div>
@@ -85,7 +89,20 @@
     </form>
 </div>
 
+<script>
+    const form = document.querySelector("form");
+    const button = document.querySelector('button[type="submit"]');
 
+    form.addEventListener('input', (e) => {
+
+        button.classList.toggle('valid', handleInput);
+        function handleInput() {
+            form.checkValidity();
+        }
+
+    });
+
+</script>
 
 </body>
 
